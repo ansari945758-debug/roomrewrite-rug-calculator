@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Rug Size Calculator — Will Your Rug Fit? | RoomRewrite</title>
+<meta name="description" content="Find the right rug size for your living room, bedroom or dining room. To-scale 2D diagram, 3D preview, walkway and door-swing checks, existing-rug fit score and a shopping list. Free, no sign-up.">
+<link rel="canonical" href="https://www.roomrewrite.com/rug-size-calculator/">
+<meta property="og:title" content="Free Rug Size Calculator — RoomRewrite">
+<meta property="og:description" content="See your rug to scale in 2D and 3D before you buy. Best-fit size, walkway warnings and shopping list.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.roomrewrite.com/rug-size-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Rug Size Calculator — RoomRewrite">
+<meta name="twitter:description" content="See your rug to scale in 2D and 3D before you buy. Best-fit size, walkway warnings and shopping list.">
+<style>
+:root{--bg:#f6efe3;--cream:#fffaf0;--card:#fffdf7;--ink:#2b2118;--muted:#7a6a58;--terra:#c05621;--terra2:#9c4221;--green:#173f2c;--green2:#1f5c3d;--wood:#8a5a33;--wood2:#6f4525;--gold:#c99a2e;--line:#e8dcc6;--bad:#b42318;--warn:#b54708;--ok:#067647;--radius:20px;--shadow:0 10px 30px rgba(90,55,20,.12),0 2px 8px rgba(90,55,20,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 420px at 85% -80px,#f3dfc2,transparent),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:34px 18px 26px;text-align:center}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.brand{font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--terra2)}.brand span{color:var(--green)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,7vw,60px);line-height:1.05;margin:14px auto 12px;max-width:780px;color:var(--green)}
+.sub{color:var(--muted);max-width:700px;margin:0 auto;font-size:17px}
+.trust{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px auto 0}
+.trust span{background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--green);box-shadow:0 2px 8px rgba(90,55,20,.07)}
+.answer{background:linear-gradient(135deg,#fff7e0,#fdeeda);border:1px solid #ecd28a;border-radius:var(--radius);padding:16px 18px;margin:6px auto 18px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:880px){.grid{grid-template-columns:400px 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+h2{font-family:Georgia,serif;font-size:23px;margin:0 0 12px;color:var(--green)}h3{font-size:16px;margin:20px 0 8px;color:var(--terra2)}
+label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:12px 0 5px}
+input,select{width:100%;min-height:52px;border:1.5px solid #ddcdb2;border-radius:12px;padding:11px 13px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #f0b27a;outline-offset:2px}
+input[aria-invalid="true"]{border-color:var(--bad);background:#fff5f4}
+.lbl{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:12px 0 5px}
+.errbox{background:#fef3f2;border:1px solid #fecdca;border-radius:14px;padding:12px 14px;margin-top:12px}
+#copyMsg{overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.seg button{flex:1;min-height:52px;border-radius:12px;border:1.5px solid #ddcdb2;background:#fff;font-weight:700;cursor:pointer;padding:9px;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;color:var(--ink);font-weight:600;min-height:48px}
+.check input{width:24px;height:24px;min-height:24px;accent-color:var(--terra)}
+.cta{width:100%;min-height:60px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--terra),var(--terra2));color:#fff;font-size:18px;font-weight:800;cursor:pointer;margin-top:20px;box-shadow:0 10px 22px rgba(192,86,33,.35)}
+.cta:hover{filter:brightness(1.06)}
+.hero{background:linear-gradient(150deg,var(--green),#0f2d1f);color:#fdf6e9;border-radius:18px;padding:22px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),var(--shadow)}
+.hero .kicker{letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:800;color:#e9c98a}
+.big{font-family:Georgia,serif;font-size:clamp(44px,10vw,68px);font-weight:900;line-height:1.05;display:block;margin:6px 0}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;font-weight:800;font-size:13px;vertical-align:middle}
+.b-best{background:#dcfae6;color:var(--ok)}.b-tight{background:#fef0c7;color:var(--warn)}.b-bad{background:#fee4e2;color:var(--bad)}.b-space{background:#e0eaff;color:#1849a9}
+.muted{color:var(--muted)} .warnbox{background:#fffaeb;border:1px solid #fedf89;border-radius:14px;padding:13px 15px;margin-top:12px}
+.okbox{background:#ecfdf3;border:1px solid #a6f4c5;border-radius:14px;padding:13px 15px;margin-top:12px}
+.frame{background:linear-gradient(135deg,var(--wood),var(--wood2) 55%,var(--wood));padding:12px;border-radius:18px;box-shadow:var(--shadow);margin-top:12px}
+svg{width:100%;height:auto;display:block;background:#f7ecd7;border-radius:10px}
+#view3d{width:100%;aspect-ratio:4/3;background:#173f2c;border-radius:10px;overflow:hidden;touch-action:none}
+#view3d canvas{width:100%;height:100%;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.shop{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:640px){.shop{grid-template-columns:repeat(3,1fr)}}
+.shop a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;font-weight:750;box-shadow:0 6px 18px rgba(90,55,20,.10)}
+.shop a:hover{border-color:var(--terra);transform:translateY(-2px)}
+.shop .thumb{height:110px;background:repeating-linear-gradient(45deg,#c05621 0 14px,#e8b07d 14px 28px,#f6efe3 28px 42px,#173f2c 42px 50px)}
+.shop .thumb.pad{background:repeating-linear-gradient(0deg,#e8dcc6 0 8px,#d9c8a6 8px 16px)}
+.shop .thumb.low{background:repeating-linear-gradient(90deg,#1f5c3d 0 18px,#c99a2e 18px 24px,#f6efe3 24px 42px)}
+.shop .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.shop small{display:block;color:var(--muted);font-weight:500}
+.shop .btn{margin-top:auto;background:var(--terra);color:#fff;text-align:center;padding:12px;border-radius:11px;font-weight:800;min-height:48px;display:flex;align-items:center;justify-content:center}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button,.actions a{min-height:52px;border-radius:12px;border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:800;padding:11px 17px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-size:15px}
+.score{font-size:30px;font-weight:900}
+.plan{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}@media(min-width:640px){.plan{grid-template-columns:1fr 1fr}}
+.plan .tile{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:15px}
+.plan .tile h4{margin:0 0 6px;color:var(--green);font-size:15px}.plan .tile p{margin:0;font-size:14px}
+.howto{background:linear-gradient(145deg,#fffaf0,#f7e8d2)}
+.howto .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:howto}
+.howto .steps li{counter-increment:howto;background:rgba(255,255,255,.74);border:1px solid var(--line);border-radius:16px;padding:15px;color:var(--muted);line-height:1.45}
+.howto .steps li::before{content:counter(howto);display:grid;place-items:center;width:30px;height:30px;margin-bottom:8px;border-radius:50%;background:var(--terra);color:#fff;font-weight:800}
+.howto .steps b{display:block;color:var(--green);margin-bottom:3px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:750;cursor:pointer;min-height:44px}
+footer{color:var(--muted);font-size:13px;padding:28px 16px 40px;text-align:center}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"RoomRewrite Rug Size Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://www.roomrewrite.com/rug-size-calculator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free rug size calculator with to-scale 2D diagram, 3D preview, walkway checks and shopping list."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What size rug for a 12 \u00d7 15 living room?","acceptedAnswer":{"@type":"Answer","text":"With a typical 84 in sofa and front legs on the rug, an 8 \u00d7 10 ft rug is usually the best fit, leaving about 24\u201330 in of bare floor. A 9 \u00d7 12 also works if you want a larger, more anchored feel."}},{"@type":"Question","name":"Should all sofa legs be on the rug?","acceptedAnswer":{"@type":"Answer","text":"All legs on looks generous but needs a bigger rug. Front legs on is the most common, budget-friendly layout and still anchors the seating area."}},{"@type":"Question","name":"What rug size for a queen bed?","acceptedAnswer":{"@type":"Answer","text":"An 8 \u00d7 10 ft rug under a queen bed leaves comfortable landing space at the sides and foot in most 12 \u00d7 12 ft bedrooms. Smaller rooms may need the rug placed under the lower two-thirds of the bed."}},{"@type":"Question","name":"Round rug or rectangle for a dining table?","acceptedAnswer":{"@type":"Answer","text":"Match the table shape: round rug under a round table, rectangle under a rectangle table, always adding chair pull-out space on every side."}},{"@type":"Question","name":"When is a runner better than a rug?","acceptedAnswer":{"@type":"Answer","text":"In narrow hallways, beside a bed, or in front of a sofa in a very tight room, a runner gives the softness and colour without blocking walkways or doors."}}]}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use the RoomRewrite Rug Size Calculator","description":"Enter your room and furniture sizes, check the recommended rug in 2D and 3D, review the smart buying plan and shop the right size.","step":[{"@type":"HowToStep","position":1,"name":"Enter your room size","text":"Choose ft/in or cm, select the room type, then enter the room width and length you measured.","url":"https://www.roomrewrite.com/rug-size-calculator/#how-to-use"},{"@type":"HowToStep","position":2,"name":"Add your furniture details","text":"Enter your sofa width and layout, bed size, or dining table size and shape. Add sectional, household, floor and budget details if they apply.","url":"https://www.roomrewrite.com/rug-size-calculator/#how-to-use"},{"@type":"HowToStep","position":3,"name":"Check the result in 2D and 3D","text":"See the recommended rug size, best-fit status and alternative size. Compare the to-scale 2D diagram with the 3D preview before deciding.","url":"https://www.roomrewrite.com/rug-size-calculator/#how-to-use"},{"@type":"HowToStep","position":4,"name":"Review your smart buying plan","text":"Check the exact rug-pad size, door clearance, walkway warnings, material guidance, budget plan and tape-test steps.","url":"https://www.roomrewrite.com/rug-size-calculator/#how-to-use"},{"@type":"HowToStep","position":5,"name":"Shop the right size","text":"Choose a Budget, Best value or Premium option, tap Shop on Amazon, and confirm the product dimensions match the recommended size before buying.","url":"https://www.roomrewrite.com/rug-size-calculator/#how-to-use"}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">Room<span>Rewrite</span> · Free Tools</div>
+<h1>Free Rug Size Calculator</h1>
+<p class="sub">Will your rug actually fit? See it to scale in 2D and 3D, check walkways, door clearance and pad size, score a rug you already own — then shop the right size.</p>
+<div class="trust"><span>Free · No sign-up</span><span>2D + 3D to scale</span><span>Door &amp; walkway checks</span><span>Measurements stay in your browser</span></div>
+</div></header>
+
+<div class="wrap">
+<div class="answer"><strong>Quick answer:</strong> for most living rooms, pick a rug big enough that at least the front legs of your sofa sit on it, with roughly 12–24 in of bare floor to the walls. Enter your room below for your exact size.</div>
+
+<div class="grid">
+<section class="card" aria-label="Calculator inputs">
+<h2>1 · Your room</h2>
+<span class="lbl" id="lblUnits">Units</span>
+<div class="seg" role="group" aria-labelledby="lblUnits">
+<button type="button" id="uImp" aria-pressed="true">ft / in</button>
+<button type="button" id="uMet" aria-pressed="false">cm</button>
+</div>
+<label for="roomType">Room type</label>
+<select id="roomType"><option value="living">Living room</option><option value="bedroom">Bedroom</option><option value="dining">Dining room</option></select>
+<div class="row">
+<div><label id="lblRoomW" for="roomW">Room width (ft)</label><input id="roomW" inputmode="decimal" type="number" min="1" step="0.5" value="12"></div>
+<div><label id="lblRoomL" for="roomL">Room length (ft)</label><input id="roomL" inputmode="decimal" type="number" min="1" step="0.5" value="15"></div>
+</div>
+
+<div id="livingFields">
+<div class="row">
+<div><label id="lblSofa" for="sofaW">Sofa width (in)</label><input id="sofaW" inputmode="decimal" type="number" min="1" value="84"></div>
+<div><label for="layout">Layout</label><select id="layout"><option value="front">Front legs on rug</option><option value="all">All legs on rug</option><option value="floating">Floating (in front)</option></select></div>
+</div>
+<label class="check"><input type="checkbox" id="sectional"> I have an L-shaped sectional</label>
+<div class="row hidden" id="sectionalFields">
+<div><label id="lblSecLong" for="secLong">Long side (in)</label><input id="secLong" inputmode="decimal" type="number" value="110"></div>
+<div><label id="lblSecShort" for="secShort">Short side / chaise (in)</label><input id="secShort" inputmode="decimal" type="number" value="64"></div>
+</div>
+</div>
+
+<div id="bedroomFields" class="hidden">
+<label for="bedSize">Bed size</label>
+<select id="bedSize"><option value="twin">Twin</option><option value="full">Full</option><option value="queen" selected>Queen</option><option value="king">King</option><option value="calking">Cal King</option></select>
+</div>
+
+<div id="diningFields" class="hidden">
+<label for="tableShape">Table shape</label>
+<select id="tableShape"><option value="rect">Rectangle</option><option value="round">Round</option></select>
+<div class="row">
+<div><label id="lblTableW" for="tableW">Table width (in)</label><input id="tableW" inputmode="decimal" type="number" value="40"></div>
+<div id="tableLWrap"><label id="lblTableL" for="tableL">Table length (in)</label><input id="tableL" inputmode="decimal" type="number" value="72"></div>
+</div>
+<label for="chairs">Chairs</label><input id="chairs" inputmode="numeric" type="number" min="2" max="12" value="6">
+</div>
+
+<h3>2 · Checks &amp; budget</h3>
+<label class="check"><input type="checkbox" id="doorCheck" checked> Check door swing (door on a short wall)</label>
+<label for="budget">Shopping budget</label>
+<select id="budget"><option value="low">Budget-friendly</option><option value="mid" selected>Mid-range</option><option value="premium">Premium</option></select>
+<label for="household">Household</label>
+<select id="household"><option value="none">No pets / small kids</option><option value="pets">Pets</option><option value="kids">Small kids</option><option value="both">Pets + small kids</option></select>
+<label for="floorType">Floor under the rug</label>
+<select id="floorType"><option value="hardwood">Hardwood / laminate</option><option value="tile">Tile / stone</option><option value="carpet">Carpet</option></select>
+<div class="row">
+<div><label id="lblPile" for="pileThick">Rug thickness you are considering (in)</label><input id="pileThick" inputmode="decimal" type="number" min="0" step="0.05" value="0.3"></div>
+<div><label id="lblGap" for="doorGap">Gap under your door (in)</label><input id="doorGap" inputmode="decimal" type="number" min="0" step="0.05" value="0.75"></div>
+</div>
+<label for="maxBudget">Your max total budget in $ (optional, rug + pad)</label>
+<input id="maxBudget" inputmode="decimal" type="number" min="0" step="10" placeholder="e.g. 350">
+
+<h3>3 · Already have a rug?</h3>
+<label class="check"><input type="checkbox" id="hasRug"> Check my existing rug</label>
+<div class="row hidden" id="existingFields">
+<div><label id="lblExistW" for="existW">Rug width (ft)</label><input id="existW" inputmode="decimal" type="number" step="0.5" value="8"></div>
+<div><label id="lblExistL" for="existL">Rug length (ft)</label><input id="existL" inputmode="decimal" type="number" step="0.5" value="10"></div>
+</div>
+<p class="muted hidden" id="existHint" style="font-size:13px;margin:6px 0 0">Enter the width as it runs along the sofa/bed wall, length into the room — the way the diagram draws it.</p>
+<button class="cta" id="calcBtn" type="button">Find my rug size</button>
+<p class="muted" style="font-size:13px">Free · No sign-up · Your measurements stay in your browser.</p>
+</section>
+
+<section class="card" aria-label="Result">
+<h2>Your result</h2>
+<div class="hero" aria-live="polite"><span class="kicker">Recommended rug size</span><span class="big" id="recSize">8 × 10 ft</span><span class="badge b-best" id="recBadge">Best fit</span></div>
+<p id="recWhy"></p>
+<p class="muted" id="altWhy"></p>
+<div id="warnings"></div>
+<div id="existingResult"></div>
+
+<span class="lbl" id="lblPreview">Preview</span>
+<div class="seg" role="group" aria-labelledby="lblPreview">
+<button type="button" id="view2dBtn" aria-pressed="true">2D diagram</button>
+<button type="button" id="view3dBtn" aria-pressed="false">3D preview</button>
+</div>
+<label class="check"><input type="checkbox" id="compareToggle"> Compare with alternative size (overlay)</label>
+<div class="frame"><div id="diagramWrap"></div><div id="view3d" class="hidden" aria-label="3D preview. Drag to rotate."></div></div>
+<p class="muted" id="viewHint" style="font-size:13px">Diagram is drawn to scale. Borders show bare floor on each side.</p>
+
+<h3>All standard sizes</h3>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col">Size</th><th scope="col">Status</th><th scope="col">Bare-floor border</th></tr></thead><tbody id="sizeTable"></tbody></table></div>
+<p id="padNote"></p>
+<p id="runnerNote"></p>
+<h3>Your smart buying plan</h3>
+<div id="smartPlan"></div>
+
+<h3>Shopping list for this size</h3>
+<p class="muted" style="font-size:13px">As an Amazon Associate, RoomRewrite earns from qualifying purchases. Prices change — check Amazon for the current price. Budget ranges below are planning guides, not live prices.</p>
+<div class="shop" id="shopCards"></div>
+
+<div class="actions">
+<button type="button" id="downloadBtn">Download result image</button>
+<button type="button" id="copyBtn">Copy share link</button>
+<a href="https://www.roomrewrite.com/" target="_blank" rel="noopener">Plan the whole room in 3D →</a>
+</div>
+<p class="muted" id="copyMsg" role="status"></p>
+</section>
+</div>
+
+<section class="card howto" id="how-to-use" style="margin-top:16px" aria-labelledby="howto-title">
+<h2 id="howto-title">How to use this rug size calculator</h2>
+<p class="muted">Measure once, see the rug to scale, then buy the size that fits — free and with no sign-up.</p>
+<ol class="steps"><li><b>Enter your room size</b>Choose ft/in or cm, select the room type, then enter the room width and length you measured.</li><li><b>Add your furniture details</b>Enter your sofa width and layout, bed size, or dining table size and shape. Add sectional, household, floor and budget details if they apply.</li><li><b>Check the result in 2D and 3D</b>See the recommended rug size, best-fit status and alternative size. Compare the to-scale 2D diagram with the 3D preview before deciding.</li><li><b>Review your smart buying plan</b>Check the exact rug-pad size, door clearance, walkway warnings, material guidance, budget plan and tape-test steps.</li><li><b>Shop the right size</b>Choose a Budget, Best value or Premium option, tap Shop on Amazon, and confirm the product dimensions match the recommended size before buying.</li></ol>
+</section>
+
+<section class="card" style="margin-top:16px">
+<h2>How this calculator works</h2>
+<p>We compare every standard rug size against your room and furniture. A size is <strong>Too small</strong> if it cannot cover the area your layout needs (for example, narrower than your sofa with front legs on). It is <strong>Too large</strong> if less than about 8 in of bare floor is left on a side. <strong>Tight but workable</strong> leaves 8–18 in, <strong>Best fit</strong> leaves 18–30 in, and <strong>Spacious</strong> leaves more. Dining rugs add about 24 in per side so chairs can pull out. Bedroom rugs extend roughly 18–24 in at the sides of the bed and 24–36 in past the foot. These are widely used planning rules, not guarantees — always measure your actual room, door swing and walkways before buying. Last updated: December 2026.</p>
+<h3>Common mistakes</h3>
+<p>Buying too small is the classic error: a rug that floats in the middle makes the room feel smaller. Also check that doors open over the rug, keep main walkways around 24–36 in where you can, and size the rug pad about 1 in smaller than the rug on each side.</p>
+<h2 style="margin-top:22px">FAQ</h2>
+<details><summary>What size rug for a 12 × 15 living room?</summary><p>With a typical 84 in sofa and front legs on the rug, an 8 × 10 ft rug is usually the best fit, leaving about 24–30 in of bare floor. A 9 × 12 also works if you want a larger, more anchored feel.</p></details>
+<details><summary>Should all sofa legs be on the rug?</summary><p>All legs on looks generous but needs a bigger rug. Front legs on is the most common, budget-friendly layout and still anchors the seating area.</p></details>
+<details><summary>What rug size for a queen bed?</summary><p>An 8 × 10 ft rug under a queen bed leaves comfortable landing space at the sides and foot in most 12 × 12 ft bedrooms. Smaller rooms may need the rug placed under the lower two-thirds of the bed.</p></details>
+<details><summary>Round rug or rectangle for a dining table?</summary><p>Match the table shape: round rug under a round table, rectangle under a rectangle table, always adding chair pull-out space on every side.</p></details>
+<details><summary>When is a runner better than a rug?</summary><p>In narrow hallways, beside a bed, or in front of a sofa in a very tight room, a runner gives the softness and colour without blocking walkways or doors.</p></details>
+</section>
+</div>
+<footer>RoomRewrite · Free small-room tools · Measure twice, buy once.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+/*CALC_START*/
+var RugCalc = (function(){
+  var BEDS={twin:[38,75],full:[54,75],queen:[60,80],king:[76,80],calking:[72,84]};
+  function sizesFor(unit, round){
+    if(round) return unit==="metric"
+      ? [{label:"Ø 180 cm",w:180/2.54,d:180/2.54,round:true},{label:"Ø 240 cm",w:240/2.54,d:240/2.54,round:true},{label:"Ø 300 cm",w:300/2.54,d:300/2.54,round:true}]
+      : [{label:"Ø 6 ft",w:72,d:72,round:true},{label:"Ø 8 ft",w:96,d:96,round:true},{label:"Ø 10 ft",w:120,d:120,round:true}];
+    return unit==="metric"
+      ? [[120,180],[160,230],[200,300],[240,340],[300,400]].map(function(s){return{label:s[0]+" × "+s[1]+" cm",w:s[0]/2.54,d:s[1]/2.54};})
+      : [[5,8],[6,9],[8,10],[9,12],[10,14]].map(function(s){return{label:s[0]+" × "+s[1]+" ft",w:s[0]*12,d:s[1]*12};});
+  }
+  function minRequired(o){
+    if(o.roomType==="bedroom"){var b=BEDS[o.bedSize]||BEDS.queen;return{w:b[0]+36,d:b[1]+24,furnW:b[0],furnD:b[1]};}
+    if(o.roomType==="dining"){
+      if(o.tableShape==="round")return{w:o.tableW+48,d:o.tableW+48,furnW:o.tableW,furnD:o.tableW};
+      return{w:o.tableW+48,d:o.tableL+48,furnW:o.tableW,furnD:o.tableL};
+    }
+    if(o.sectional){
+      var base={w:o.secLong,d:o.secShort+30,furnW:o.secLong,furnD:o.secShort};
+      if(o.layout==="all"){base.w+=12;base.d+=12;}
+      if(o.layout==="floating"){base.w=Math.max(60,o.secLong-24);base.d=o.secShort+12;}
+      return base;
+    }
+    if(o.layout==="all")return{w:o.sofaW+12,d:96,furnW:o.sofaW,furnD:36};
+    if(o.layout==="floating")return{w:Math.max(60,o.sofaW-24),d:72,furnW:o.sofaW,furnD:36};
+    return{w:o.sofaW,d:72,furnW:o.sofaW,furnD:36};
+  }
+  function evaluate(size,o,min){
+    // Rug width runs along the sofa/bed wall, length runs into the room.
+    // (No free rotation: a rotated 6x9 would falsely "fit" an 84in sofa.)
+    var orientations=[{w:size.w,d:size.d}];
+    var best=null;
+    orientations.forEach(function(r){
+      var bx=(o.roomW-r.w)/2, by=(o.roomL-r.d)/2;
+      var meets=r.w>=min.w-0.01&&r.d>=min.d-0.01;
+      var smallest=Math.min(bx,by);
+      var status;
+      if(!meets)status="Too small";
+      else if(smallest<8)status="Too large";
+      else if(smallest<18)status="Tight but workable";
+      else if(smallest<=30)status="Best fit";
+      else status="Spacious";
+      var rank={"Best fit":0,"Tight but workable":1,"Spacious":2,"Too large":3,"Too small":4}[status];
+      var cand={label:size.label,round:!!size.round,w:r.w,d:r.d,borderX:bx,borderY:by,smallest:smallest,status:status,rank:rank,area:r.w*r.d,meets:meets};
+      if(!best||cand.rank<best.rank||(cand.rank===best.rank&&cand.area<best.area))best=cand;
+    });
+    return best;
+  }
+  function recommend(o){
+    var min=minRequired(o);
+    var round=o.roomType==="dining"&&o.tableShape==="round";
+    var all=sizesFor(o.unit,round).map(function(s){return evaluate(s,o,min);});
+    var sorted=all.slice().sort(function(a,b){if(a.rank!==b.rank)return a.rank-b.rank;return a.rank===4?b.area-a.area:a.area-b.area;});
+    var rec=sorted[0], alt=sorted[1]||null;
+    return{min:min,all:all,recommended:rec,alternative:alt};
+  }
+  function fitScore(size,o){
+    var min=minRequired(o);
+    var ev=evaluate({label:"existing",w:size.w,d:size.d},o,min);
+    var score={"Best fit":95,"Spacious":85,"Tight but workable":75,"Too large":45,"Too small":35}[ev.status];
+    if(ev.meets)score+=5;
+    if(ev.smallest>=12&&ev.smallest<=30)score+=0; else if(ev.smallest<0)score-=15;
+    return{score:Math.max(5,Math.min(100,score)),evaluation:ev};
+  }
+  return{recommend:recommend,fitScore:fitScore,minRequired:minRequired,sizesFor:sizesFor};
+})();
+/*CALC_END*/
+if(typeof module!=="undefined"&&module.exports){module.exports=RugCalc;}
+
+(function(){
+if(typeof document==="undefined")return;
+var $=function(id){return document.getElementById(id);};
+var unit="imperial", last=null, view="2d", three=null;
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function toIn(v,kind){ // kind room=ft/cm, furn=in/cm, rug=ft/cm
+  if(unit==="metric")return v/2.54;
+  return kind==="furn"?v:v*12;
+}
+function fmtIn(inches){
+  if(unit==="metric")return Math.round(inches*2.54)+" cm";
+  var ft=Math.floor(inches/12), inch=Math.round(inches-ft*12);
+  if(inch===12){ft++;inch=0;}
+  return ft+" ft"+(inch?" "+inch+" in":"");
+}
+function fmtBorder(inches){return unit==="metric"?Math.round(inches*2.54)+" cm":Math.round(inches)+" in";}
+function readInputs(){
+  return{
+    unit:unit,roomType:$("roomType").value,
+    roomW:toIn(num("roomW"),"room"),roomL:toIn(num("roomL"),"room"),
+    sofaW:toIn(num("sofaW"),"furn"),layout:$("layout").value,
+    sectional:$("sectional").checked,secLong:toIn(num("secLong"),"furn"),secShort:toIn(num("secShort"),"furn"),
+    bedSize:$("bedSize").value,tableShape:$("tableShape").value,
+    tableW:toIn(num("tableW"),"furn"),tableL:toIn(num("tableL"),"furn"),chairs:num("chairs")
+  };
+}
+function badgeClass(s){return s==="Best fit"?"b-best":s==="Tight but workable"?"b-tight":s==="Spacious"?"b-space":"b-bad";}
+function furnitureRect(o,min){
+  // returns {x,y,w,d} in inches, origin top-left of room; rug centred
+  if(o.roomType==="bedroom")return{w:min.furnW,d:min.furnD,anchor:"top"};
+  if(o.roomType==="dining")return{w:min.furnW,d:min.furnD,anchor:"center"};
+  if(o.sectional)return{w:o.secLong,d:o.secShort,anchor:"top",sectional:true,short:o.secShort};
+  return{w:o.sofaW,d:36,anchor:"top"};
+}
+function furnitureTop(o,res){
+  var f=furnitureRect(o,res.min), rugY=(o.roomL-res.recommended.d)/2;
+  if(o.roomType==="bedroom")return 6;
+  if(o.roomType==="dining")return (o.roomL-f.d)/2;
+  var depth=o.sectional?o.secShort:36, fy;
+  if(o.layout==="all")fy=rugY+4;
+  else if(o.layout==="floating")fy=rugY-depth-6;
+  else fy=rugY-24; // front legs on: sofa front edge sits 12 in onto the rug
+  return Math.max(4,fy);
+}
+function drawDiagram(o,res){
+  var rec=res.recommended, alt=res.alternative, compare=$("compareToggle").checked;
+  var W=640,H=480,pad=46;
+  var scale=Math.min((W-pad*2)/o.roomW,(H-pad*2)/o.roomL);
+  var rw=o.roomW*scale,rh=o.roomL*scale,ox=(W-rw)/2,oy=(H-rh)/2;
+  function X(inches){return ox+inches*scale;} function Y(inches){return oy+inches*scale;}
+  var rugX=(o.roomW-rec.w)/2,rugY=(o.roomL-rec.d)/2;
+  var f=furnitureRect(o,res.min);
+  var fx=(o.roomW-f.w)/2, fy=furnitureTop(o,res);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="To-scale top-down diagram: '+rec.label+' rug in your room, '+rec.status+'">';
+  s+='<rect x="'+ox+'" y="'+oy+'" width="'+rw+'" height="'+rh+'" fill="#fffdf8" stroke="#16283a" stroke-width="3"/>';
+  if(compare&&alt){
+    var ax=(o.roomW-alt.w)/2,ay=(o.roomL-alt.d)/2;
+    s+=alt.round?'<circle cx="'+X(o.roomW/2)+'" cy="'+Y(o.roomL/2)+'" r="'+(alt.w/2*scale)+'" fill="none" stroke="#b54708" stroke-width="3" stroke-dasharray="8 6"/>'
+      :'<rect x="'+X(ax)+'" y="'+Y(ay)+'" width="'+alt.w*scale+'" height="'+alt.d*scale+'" fill="none" stroke="#b54708" stroke-width="3" stroke-dasharray="8 6"/>';
+    s+='<text x="'+(W/2)+'" y="'+Math.min(H-8,oy+rh+34)+'" text-anchor="middle" font-size="15" fill="#b54708" font-weight="700">Dashed = alternative '+alt.label+' ('+alt.status+')</text>';
+  }
+  s+=rec.round?'<circle cx="'+X(o.roomW/2)+'" cy="'+Y(o.roomL/2)+'" r="'+(rec.w/2*scale)+'" fill="#c99a2e" fill-opacity=".55" stroke="#14532d" stroke-width="3"/>'
+    :'<rect x="'+X(rugX)+'" y="'+Y(rugY)+'" width="'+rec.w*scale+'" height="'+rec.d*scale+'" fill="#c99a2e" fill-opacity=".55" stroke="#14532d" stroke-width="3"/>';
+  if(f.sectional){
+    s+='<rect x="'+X(fx)+'" y="'+Y(fy)+'" width="'+f.w*scale+'" height="'+36*scale+'" rx="8" fill="#14532d"/>';
+    s+='<rect x="'+X(fx+f.w-36)+'" y="'+Y(fy)+'" width="'+36*scale+'" height="'+f.short*scale+'" rx="8" fill="#14532d" fill-opacity=".8"/>';
+  }else if(o.roomType==="dining"&&o.tableShape==="round"){
+    s+='<circle cx="'+X(o.roomW/2)+'" cy="'+Y(o.roomL/2)+'" r="'+(f.w/2*scale)+'" fill="#14532d"/>';
+  }else{
+    s+='<rect x="'+X(fx)+'" y="'+Y(fy)+'" width="'+f.w*scale+'" height="'+f.d*scale+'" rx="8" fill="#14532d"/>';
+  }
+  s+='<text x="'+(W/2)+'" y="'+(oy-14)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#16283a">Room '+fmtIn(o.roomW)+' × '+fmtIn(o.roomL)+'</text>';
+  function clampX(v){return Math.max(34,Math.min(W-34,v));} function clampY(v){return Math.max(18,Math.min(H-10,v));}
+  s+='<text x="'+clampX(X(rugX/2))+'" y="'+(H/2)+'" text-anchor="middle" font-size="14" fill="#5b6b7a">'+fmtBorder(Math.max(0,rec.borderX))+'</text>';
+  s+='<text x="'+clampX(X(o.roomW-rugX/2))+'" y="'+(H/2)+'" text-anchor="middle" font-size="14" fill="#5b6b7a">'+fmtBorder(Math.max(0,rec.borderX))+'</text>';
+  s+='<text x="'+(W/2)+'" y="'+clampY(Y(Math.max(0,rugY)/2+4))+'" text-anchor="middle" font-size="14" fill="#5b6b7a">'+fmtBorder(Math.max(0,rec.borderY))+'</text>';
+  s+='<text x="'+(W/2)+'" y="'+clampY(Y(o.roomL-Math.max(0,rugY)/2))+'" text-anchor="middle" font-size="14" fill="#5b6b7a">'+fmtBorder(Math.max(0,rec.borderY))+'</text>';
+  s+='<text x="'+(W/2)+'" y="'+clampY(Y(rugY+rec.d)-10)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#16283a">'+rec.label+'</text>';
+  s+='</svg>';
+  $("diagramWrap").innerHTML=s;
+}
+/* 3D preview (lightweight boxes, drag to rotate, 2D fallback) */
+function init3D(){
+  if(three)return true;
+  if(typeof THREE==="undefined")return false;
+  try{
+    var el=$("view3d");
+    var renderer=new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    el.appendChild(renderer.domElement);
+    var scene=new THREE.Scene();scene.background=new THREE.Color(0x173f2c);
+    var camera=new THREE.PerspectiveCamera(45,4/3,0.1,100);
+    scene.add(new THREE.AmbientLight(0xffffff,0.75));
+    var sun=new THREE.DirectionalLight(0xffffff,0.7);sun.position.set(5,8,4);scene.add(sun);
+    three={el:el,renderer:renderer,scene:scene,camera:camera,group:null,angle:0.7,tilt:0.9,dist:11};
+    var dragging=false,lx=0,ly=0;
+    el.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId);});
+    el.addEventListener("pointermove",function(e){if(!dragging)return;three.angle+=(e.clientX-lx)*0.008;three.tilt=Math.max(0.25,Math.min(1.35,three.tilt+(e.clientY-ly)*0.006));lx=e.clientX;ly=e.clientY;render3D();});
+    el.addEventListener("pointerup",function(){dragging=false;});
+    el.addEventListener("wheel",function(e){e.preventDefault();three.dist=Math.max(6,Math.min(18,three.dist+e.deltaY*0.01));render3D();},{passive:false});
+    return true;
+  }catch(e){return false;}
+}
+function box(w,h,d,color,x,y,z,opacity){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:color,transparent:opacity!==undefined,opacity:opacity===undefined?1:opacity}));
+  m.position.set(x,y,z);return m;
+}
+function build3D(o,res){
+  if(!init3D())return false;
+  var rec=res.recommended,alt=res.alternative,compare=$("compareToggle").checked;
+  if(three.group){three.scene.remove(three.group);three.group.traverse(function(m){if(m.geometry)m.geometry.dispose();if(m.material)m.material.dispose();});}
+  var g=new THREE.Group();three.group=g;
+  var S=1/36; // inches -> scene units (1 unit = 3 ft)
+  var rw=o.roomW*S,rl=o.roomL*S;
+  g.add(box(rw,0.08,rl,0xe8dcc3,0,-0.04,0)); // floor
+  g.add(box(rw,2.6,0.08,0xf3ead8,0,1.3,-rl/2)); // back wall
+  g.add(box(0.08,2.6,rl,0xeadfc8,-rw/2,1.3,0)); // left wall
+  if(rec.round){
+    var rug=new THREE.Mesh(new THREE.CylinderGeometry(rec.w/2*S,rec.w/2*S,0.05,40),new THREE.MeshLambertMaterial({color:0xc99a2e}));
+    rug.position.set(0,0.03,0);g.add(rug);
+  }else g.add(box(rec.w*S,0.05,rec.d*S,0xc99a2e,0,0.03,0));
+  if(compare&&alt){
+    var altGeo=alt.round?new THREE.CylinderGeometry(alt.w/2*S,alt.w/2*S,0.02,40):new THREE.BoxGeometry(alt.w*S,0.02,alt.d*S);
+    var outline=new THREE.LineSegments(new THREE.EdgesGeometry(altGeo),new THREE.LineBasicMaterial({color:0xff8a3d}));
+    outline.position.set(0,0.09,0);g.add(outline);altGeo.dispose();
+  }
+  var f=furnitureRect(o,res.min);
+  var fyIn=furnitureTop(o,res);
+  var fz=-rl/2+(fyIn+f.d/2)*S;
+  if(o.roomType==="bedroom"){
+    g.add(box(f.w*S,0.55,f.d*S,0x14532d,0,0.28,fz));
+    g.add(box(f.w*S,0.9,0.18,0x0d3b21,0,0.45,-rl/2+fyIn*S+0.09));
+    g.add(box(f.w*S*0.8,0.16,0.7,0xffffff,0,0.62,-rl/2+(fyIn+20)*S));
+  }else if(o.roomType==="dining"){
+    if(o.tableShape==="round"){
+      var t=new THREE.Mesh(new THREE.CylinderGeometry(f.w/2*S,f.w/2*S,0.14,32),new THREE.MeshLambertMaterial({color:0x7a4a21}));
+      t.position.set(0,0.85,0);g.add(t);
+    }else g.add(box(f.w*S,0.14,f.d*S,0x7a4a21,0,0.85,0));
+    g.add(box(0.16,0.85,0.16,0x5b3a1a,0,0.42,0));
+  }else if(f.sectional){
+    var mainZ=-rl/2+(fyIn+18)*S;
+    g.add(box(f.w*S,0.75,1,0x14532d,0,0.38,mainZ));
+    g.add(box(1,0.75,f.short*S,0x1b7a43,f.w*S/2-0.5,0.38,fz));
+    g.add(box(f.w*S,1.15,0.25,0x0d3b21,0,0.58,-rl/2+fyIn*S+0.13));
+  }else{
+    g.add(box(f.w*S,0.75,1,0x14532d,0,0.38,fz));
+    g.add(box(f.w*S,1.15,0.25,0x0d3b21,0,0.58,-rl/2+fyIn*S+0.13));
+    g.add(box(0.3,0.95,1,0x0d3b21,-f.w*S/2+0.15,0.48,fz));
+    g.add(box(0.3,0.95,1,0x0d3b21,f.w*S/2-0.15,0.48,fz));
+  }
+  three.scene.add(g);
+  three.dist=Math.max(8,Math.max(rw,rl)*1.55);
+  render3D();
+  return true;
+}
+function render3D(){
+  if(!three)return;
+  var w=three.el.clientWidth||640,h=three.el.clientHeight||480;
+  three.renderer.setSize(w,h,false);
+  three.camera.aspect=w/h;three.camera.updateProjectionMatrix();
+  three.camera.position.set(Math.sin(three.angle)*Math.cos(three.tilt)*three.dist,Math.sin(three.tilt)*three.dist,Math.cos(three.angle)*Math.cos(three.tilt)*three.dist);
+  three.camera.lookAt(0,0.3,0);
+  three.renderer.render(three.scene,three.camera);
+}
+function warningsFor(o,res){
+  var rec=res.recommended,out=[];
+  if(rec.borderX<12||rec.borderY<12)out.push("Walkway warning: bare-floor border is under 12 in on one side — the rug may crowd walls or block a path. A smaller size or runner may work better.");
+  else if(rec.borderX<18||rec.borderY<18)out.push("Tight walkway: keep the main walking path clear; about 24–36 in is comfortable where you can get it.");
+  if($("doorCheck").checked&&o.roomType!=="dining"){
+    // Door hinged at the corner of the short wall sweeps a 32 in quarter-circle;
+    // it only reaches the rug if the rug corner is inside that arc.
+    var cornerDist=Math.sqrt(Math.pow(Math.max(0,rec.borderX),2)+Math.pow(Math.max(0,rec.borderY),2));
+    if(rec.borderX<0||rec.borderY<0||cornerDist<32)out.push("Door-swing check: a typical 32 in door hinged at the corner of the short wall would swing over this rug. Choose a low-pile rug, or shift the rug away from the door.");
+  }
+  if(o.roomType==="dining"&&o.chairs>=2){
+    var capacity=o.tableShape==="round"?Math.floor(Math.PI*o.tableW/24):Math.floor(o.tableL/24)*2+2;
+    if(o.chairs>capacity)out.push("Chair check: "+Math.round(o.chairs)+" chairs is a squeeze for this table (about "+capacity+" fit comfortably at roughly 24 in per chair). A longer table needs a longer rug.");
+  }
+  if(rec.status==="Too small")out.push("No standard size fully covers this layout. Try front-legs layout, a smaller sofa position, or a custom-cut rug.");
+  if(rec.status==="Too large")out.push("Even the best standard size leaves very little bare floor. Consider the next size down with front legs on, or a runner.");
+  return out;
+}
+function budgetRange(rec,budget){
+  var base={"low":[60,180],"mid":[150,450],"premium":[400,1200]}[budget];
+  var sqFt=(rec.w*rec.d)/144, f=sqFt>=100?1.7:sqFt>=70?1.25:1;
+  return "$"+Math.round(base[0]*f)+"–$"+Math.round(base[1]*f);
+}
+function shopCards(o,res){
+  var rec=res.recommended,budget=$("budget").value;
+  // Amazon.com lists rug sizes in feet, so in metric mode search the nearest
+  // standard ft size (240x340 cm -> 8x10 ft, not a non-standard "8x11 ft").
+  var sizeQ;
+  if(rec.round){var rd=[6,8,10].sort(function(a,b){return Math.abs(a-rec.w/12)-Math.abs(b-rec.w/12);})[0];sizeQ="round "+rd+" ft";}
+  else{var std=[[5,8],[6,9],[8,10],[9,12],[10,14]].sort(function(a,b){
+    return (Math.abs(a[0]-rec.w/12)+Math.abs(a[1]-rec.d/12))-(Math.abs(b[0]-rec.w/12)+Math.abs(b[1]-rec.d/12));})[0];
+    sizeQ=std[0]+"x"+std[1]+" ft";}
+  var roomQ=o.roomType==="living"?"living room":o.roomType;
+  function link(q){return "https://www.amazon.com/s?k="+encodeURIComponent(q)+"&tag=roomrewrite-20";}
+  var cards=[
+    {t:"Shop "+rec.label+" rugs",s:"Planning budget "+budgetRange(rec,budget)+" · "+roomQ+(unit==="metric"?" · search shows nearest ft size":""),q:sizeQ+" "+(($("household").value==="pets"||$("household").value==="both")?"washable pet friendly low pile ":$("household").value==="kids"?"washable low pile ":"")+"area rug "+roomQ},
+    {t:"Shop rug pad for "+rec.label,s:"Buy about 1 in smaller per side",q:sizeQ+" rug pad non slip"},
+    {t:"Shop low-pile "+roomQ+" rugs",s:"Easier for doors and walkways",q:"low pile "+sizeQ+" rug "+roomQ}
+  ];
+  var thumbs=["","pad","low"];
+  $("shopCards").innerHTML=cards.map(function(c,i){
+    return '<a href="'+link(c.q)+'" target="_blank" rel="sponsored noopener"><span class="thumb '+thumbs[i]+'" aria-hidden="true"></span><span class="body">'+c.t+'<small>'+c.s+'</small><span class="btn">Shop on Amazon</span></span></a>';
+  }).join("");
+}
+
+function smartPlan(o,res){
+  var rec=res.recommended, sqFt=Math.round(rec.w*rec.d/144);
+  var padW=Math.max(12,rec.w-2), padD=Math.max(12,rec.d-2);
+  var padSize=rec.round?fmtIn(padW)+" diameter":fmtIn(padW)+" × "+fmtIn(padD);
+  var floor=$("floorType").value, hh=$("household").value;
+  var padType=floor==="carpet"?"a carpet-to-carpet grip pad (rubber pads can mark some floors — check the pad maker's floor guidance)"
+    :floor==="tile"?"a grip / rubber pad for hard, smooth floors"
+    :"a felt + rubber pad (cushion for hardwood, grip underneath); check it is safe for your floor finish";
+  var pile=num("pileThick"), gap=num("doorGap");
+  if(unit==="metric"){pile=pile/2.54;gap=gap/2.54;}
+  var padThick=floor==="carpet"?0.12:0.25, total=pile+padThick;
+  var doorTxt;
+  if(!(pile>0)||!(gap>0))doorTxt="Enter rug thickness and the gap under your door to check clearance. Tip: slide a coin stack or folded card under the closed door to measure the gap.";
+  else if(total<gap-0.05)doorTxt="Likely clears: rug "+pile.toFixed(2)+" in + pad about "+padThick+" in = "+total.toFixed(2)+" in, under your "+gap.toFixed(2)+" in door gap. Still test with the real rug — pile compresses, backing adds height.";
+  else if(total<gap+0.15)doorTxt="Very tight: rug + pad is about "+total.toFixed(2)+" in against a "+gap.toFixed(2)+" in gap. Choose a thinner rug or thinner pad, or keep the rug out of the door swing.";
+  else doorTxt="Will probably catch: rug + pad is about "+total.toFixed(2)+" in but the door gap is only "+gap.toFixed(2)+" in. Go low-pile / flatweave (about 0.25 in or less), use a thin grip pad, or move the rug clear of the swing.";
+  var mat;
+  if(hh==="pets"||hh==="both")mat="Pets: low-pile, tightly woven synthetic or washable rug is generally easiest — hair and accidents sit on top instead of deep in pile. Avoid loop pile (claws can snag), shag and loose jute. A patterned / mid-tone colour hides everyday marks better than plain cream.";
+  else if(hh==="kids")mat="Small kids: low-pile washable synthetic is generally easiest for spills and play; avoid shag (traps crumbs, harder to clean) and light plain colours where snacks happen. A pad matters — it stops bunching and sliding.";
+  else if(o.roomType==="dining")mat="Dining: flatweave or very low pile lets chairs slide and crumbs vacuum up. Avoid high pile under a table.";
+  else if(o.roomType==="bedroom")mat="Bedroom: this is where softer, plusher pile (including wool) works well — less traffic, no chairs dragging, and feet land on it first thing.";
+  else mat="Living room: low-to-medium pile is the safe all-rounder. Wool is durable and naturally soil-resistant but usually costs more and is spot-clean; synthetics are usually easier on budget and spills. Always check the maker's care label.";
+  var range=budgetRange(rec,$("budget").value);
+  var nums=range.replace(/[$,]/g,"").split("–").map(Number);
+  var padLow=Math.round(sqFt*0.6), padHigh=Math.round(sqFt*1.4);
+  var totLow=nums[0]+padLow, totHigh=nums[1]+padHigh;
+  var maxB=num("maxBudget");
+  var budgetTxt="Planning guide (not live prices): rug about "+range+", pad about $"+padLow+"–$"+padHigh+" for "+sqFt+" sq ft, so plan roughly <strong>$"+totLow+"–$"+totHigh+" total</strong> before tax/shipping.";
+  if(maxB>0)budgetTxt+=maxB>=totHigh?" Your $"+Math.round(maxB)+" budget covers this planning range.":maxB>=totLow?" Your $"+Math.round(maxB)+" budget is inside this range — shop sales / washable synthetics and do not skip the pad to save money.":" Your $"+Math.round(maxB)+" budget is below this planning range — consider the alternative size, a runner, or front-legs layout rather than buying a too-small rug that floats.";
+  var wash=sqFt<=40?"At "+sqFt+" sq ft a washable version may fit a large home front-loader — always check the maker's washer-size guidance first."
+    :"At "+sqFt+" sq ft this is generally too big for a home washer even if labelled washable — plan on spot-cleaning, a carpet cleaner, or a commercial / professional clean.";
+  var clean="Vacuum "+(hh==="none"?"1–2 times a week":"2–3 times a week with pets/kids, more in the traffic path")+", blot spills (do not rub), and rotate the rug every 3–6 months so wear and sunlight even out. "+wash;
+  var sizes=RugCalc.sizesFor(unit,rec.round);
+  var idx=sizes.findIndex(function(x){return x.label===rec.label;});
+  var layer=idx>0?"Layering idea: put a plain, low-cost base rug one size up ("+sizes[Math.min(idx+1,sizes.length-1)].label+") under a patterned "+sizes[idx-1].label+" on top, centred under the coffee table / bed foot. Keep the top rug low-pile so edges do not trip, and use a pad or rug tape between layers. Only layer if walkways and door clearance still pass."
+    :"Layering idea: this is already a small size — layering usually needs a larger plain base underneath, so check the alternative size first and keep edges out of walkways.";
+  var mistake=[];
+  if(o.roomType==="living"&&o.layout==="floating")mistake.push("Floating layout chosen: keep the rug close to the sofa and at least about two-thirds of the sofa width, or it reads as a postage stamp. Front-legs-on usually looks more anchored.");
+  if(rec.status==="Too small")mistake.push("Too-small trap: a rug no furniture touches makes the room feel smaller. Size up or change layout before buying.");
+  if(rec.smallest<8)mistake.push("Wall-to-wall trap: under about 8 in of bare floor reads as carpet, not a rug, and can catch doors.");
+  if(o.roomType==="dining")mistake.push("Chair trap: chairs must stay on the rug when pulled out — that is why dining adds about 24 in per side.");
+  mistake.push("Nominal-size trap: stated rug sizes can vary by a few inches (handmade rugs especially). Check the seller's actual measurements against your tape outline before ordering.");
+  function tile(t,b){return '<div class="tile"><h4>'+t+'</h4><p>'+b+'</p></div>';}
+  $("smartPlan").innerHTML='<div class="plan">'
+    +tile("Rug pad — exact size","Buy / cut to <strong>"+padSize+"</strong> (about 1 in smaller per side so it stays hidden): "+padType+".")
+    +tile("Door clearance",doorTxt)
+    +tile("Material for your home",mat)
+    +tile("Budget planner",budgetTxt)
+    +tile("Measure guide (tape test)","1) Tape a "+rec.label+" outline on the floor where the diagram shows it. 2) Live with it a day: open every door, pull chairs out, walk your normal path. 3) Measure sofa/bed/table including arms and any table leaf. 4) Check vents/registers and radiators are not covered. 5) Only then order — and re-check the seller's actual size.")
+    +tile("Cleaning &amp; care for this size",clean)
+    +tile("Layering",layer)
+    +tile("Common mistakes — your check","<ul style='margin:0;padding-left:18px'>"+mistake.map(function(m){return "<li>"+m+"</li>";}).join("")+"</ul>")
+    +'</div>';
+}
+function validate(o){
+  var errs=[];
+  function chk(id,val,min,max,label){
+    var bad=!(val>=min&&val<=max);
+    $(id).setAttribute("aria-invalid",bad?"true":"false");
+    if(bad)errs.push(label);
+  }
+  var ru=unit==="metric"?"cm":"ft",fu=unit==="metric"?"cm":"in";
+  chk("roomW",o.roomW,48,720,"Room width: enter 4–60 ft (about 120–1830 cm).");
+  chk("roomL",o.roomL,48,720,"Room length: enter 4–60 ft (about 120–1830 cm).");
+  if(o.roomType==="living"){
+    if(o.sectional){chk("secLong",o.secLong,48,264,"Sectional long side looks off — check it in "+fu+".");chk("secShort",o.secShort,24,192,"Sectional short side looks off — check it in "+fu+".");}
+    else chk("sofaW",o.sofaW,24,240,"Sofa width: enter 24–240 in (about 60–610 cm).");
+  }
+  if(o.roomType==="dining"){
+    chk("tableW",o.tableW,18,144,"Table "+(o.tableShape==="round"?"diameter":"width")+" looks off — check it in "+fu+".");
+    if(o.tableShape!=="round")chk("tableL",o.tableL,24,216,"Table length looks off — check it in "+fu+".");
+    chk("chairs",o.chairs,2,12,"Chairs: enter 2–12.");
+  }
+  if($("hasRug").checked){chk("existW",o.existW,12,360,"Existing rug width looks off — check it in "+ru+".");chk("existL",o.existL,12,360,"Existing rug length looks off — check it in "+ru+".");}
+  return errs;
+}
+function calculate(){
+  var o=readInputs();
+  o.existW=toIn(num("existW"),"rug");o.existL=toIn(num("existL"),"rug");
+  var errs=validate(o);
+  if(errs.length){
+    last=null;
+    $("recSize").textContent="—";
+    var b=$("recBadge");b.textContent="Check inputs";b.className="badge b-bad";
+    $("recWhy").textContent="Fix the highlighted measurement(s) and your size will appear here.";
+    $("altWhy").textContent="";
+    $("warnings").innerHTML='<div class="errbox" role="alert"><strong>Measurement problem</strong><ul style="margin:6px 0 0;padding-left:18px">'+errs.map(function(e){return "<li>"+e+"</li>";}).join("")+"</ul></div>";
+    $("existingResult").innerHTML="";$("sizeTable").innerHTML="";$("padNote").textContent="";$("runnerNote").textContent="";
+    $("diagramWrap").innerHTML="";$("shopCards").innerHTML="";$("smartPlan").innerHTML="";
+    return;
+  }
+  var res=RugCalc.recommend(o);last={o:o,res:res};
+  var rec=res.recommended,alt=res.alternative;
+  $("recSize").textContent=rec.label;
+  var badge=$("recBadge");badge.textContent=rec.status;badge.className="badge "+badgeClass(rec.status);
+  $("recWhy").textContent="This leaves about "+fmtBorder(Math.max(0,rec.borderX))+" of bare floor on the sides and "+fmtBorder(Math.max(0,rec.borderY))+" at each end. Minimum coverage for your layout is about "+fmtIn(res.min.w)+" × "+fmtIn(res.min.d)+".";
+  $("altWhy").textContent=alt?("Alternative: "+alt.label+" ("+alt.status+") — "+(alt.rank>rec.rank?"it fits less comfortably for this layout.":"a larger anchored look if you prefer it.")):"";
+  var warns=warningsFor(o,res);
+  $("warnings").innerHTML=warns.length?'<div class="warnbox"><strong>Check before you buy</strong><ul style="margin:6px 0 0;padding-left:18px">'+warns.map(function(w){return "<li>"+w+"</li>";}).join("")+"</ul></div>"
+    :'<div class="okbox"><strong>Walkway and door checks look fine</strong> for this size. Still measure your door swing before ordering.</div>';
+  if($("hasRug").checked){
+    var ex={w:o.existW,d:o.existL};
+    var fs=RugCalc.fitScore(ex,o);
+    $("existingResult").innerHTML='<div class="okbox">Your existing rug fit score: <span class="score">'+fs.score+'/100</span> — '+fs.evaluation.status+'. '+(fs.score>=75?"Keep it; spend on a pad or styling instead.":fs.score>=50?"Workable, but the recommended size will look and feel better.":"This size is fighting your layout; the recommended size is worth it.")+'</div>';
+  }else $("existingResult").innerHTML="";
+  $("sizeTable").innerHTML=res.all.map(function(s){
+    return "<tr"+(s.label===rec.label?' style="font-weight:800"':"")+"><td>"+s.label+"</td><td>"+s.status+"</td><td>"+fmtBorder(Math.max(0,s.borderX))+" / "+fmtBorder(Math.max(0,s.borderY))+"</td></tr>";
+  }).join("");
+  $("padNote").innerHTML=rec.round
+    ?"<strong>Rug pad:</strong> buy a round pad about <strong>"+fmtIn(Math.max(12,rec.w-2))+" diameter</strong> (roughly 1 in smaller per side) so it stays hidden."
+    :"<strong>Rug pad:</strong> buy about <strong>"+fmtIn(Math.max(12,rec.w-2))+" × "+fmtIn(Math.max(12,rec.d-2))+"</strong> (roughly 1 in smaller per side) so it stays hidden.";
+  var narrow=Math.min(o.roomW,o.roomL);
+  $("runnerNote").innerHTML=narrow<120||rec.status==="Too large"
+    ?"<strong>Runner idea:</strong> this room is narrow, so also consider a runner (about "+fmtIn(Math.max(24,Math.min(36,narrow-48)))+" wide) in the walkway or beside the bed/sofa — softness without blocking doors."
+    :"";
+  drawDiagram(o,res);
+  if(view==="3d"){if(!build3D(o,res)){setView("2d");$("viewHint").textContent="3D is not available on this device, so the 2D to-scale diagram is shown instead.";}}
+  shopCards(o,res);
+  smartPlan(o,res);
+  updateShareURL(o);
+}
+function setView(v){
+  view=v;
+  $("view2dBtn").setAttribute("aria-pressed",v==="2d");
+  $("view3dBtn").setAttribute("aria-pressed",v==="3d");
+  $("diagramWrap").classList.toggle("hidden",v!=="2d");
+  $("view3d").classList.toggle("hidden",v!=="3d");
+  $("viewHint").textContent=v==="3d"?"Drag to rotate the 3D preview. Change the rug inputs and it updates instantly.":"Diagram is drawn to scale. Borders show bare floor on each side.";
+  if(v==="3d"&&last){if(!build3D(last.o,last.res)){setView("2d");$("viewHint").textContent="3D is not available on this device, so the 2D to-scale diagram is shown instead.";}}
+}
+function updateShareURL(o){
+  try{
+    var p=new URLSearchParams({unit:unit,type:o.roomType,rw:$("roomW").value,rl:$("roomL").value,sofa:$("sofaW").value,layout:$("layout").value,sec:$("sectional").checked?"1":"0",secl:$("secLong").value,secs:$("secShort").value,bed:$("bedSize").value,tshape:$("tableShape").value,tw:$("tableW").value,tl:$("tableL").value,chairs:$("chairs").value,door:$("doorCheck").checked?"1":"0",budget:$("budget").value,hh:$("household").value,floor:$("floorType").value,pile:$("pileThick").value,gap:$("doorGap").value,maxb:$("maxBudget").value,hasrug:$("hasRug").checked?"1":"0",ew:$("existW").value,el:$("existL").value,cmp:$("compareToggle").checked?"1":"0"});
+    history.replaceState(null,"","?"+p.toString());
+  }catch(e){}
+}
+function applyUnit(u){
+  unit=u;
+  $("uImp").setAttribute("aria-pressed",u==="imperial");
+  $("uMet").setAttribute("aria-pressed",u==="metric");
+  var ru=u==="metric"?"cm":"ft",fu=u==="metric"?"cm":"in";
+  $("lblRoomW").textContent="Room width ("+ru+")";$("lblRoomL").textContent="Room length ("+ru+")";
+  $("lblSofa").textContent="Sofa width ("+fu+")";$("lblSecLong").textContent="Long side ("+fu+")";$("lblSecShort").textContent="Short side / chaise ("+fu+")";
+  $("lblTableL").textContent="Table length ("+fu+")";
+  $("lblPile").textContent="Rug thickness you are considering ("+fu+")";$("lblGap").textContent="Gap under your door ("+fu+")";
+  $("lblExistW").textContent="Rug width ("+ru+")";$("lblExistL").textContent="Rug length ("+ru+")";
+  ["roomW","roomL","existW","existL"].forEach(function(id){$(id).step=u==="metric"?"10":"0.5";});
+  syncFields(); // also fixes the round-table diameter label
+}
+function setUnit(u){
+  if(u===unit)return;
+  var roomIds=["roomW","roomL","existW","existL"],furnIds=["sofaW","secLong","secShort","tableW","tableL"];
+  roomIds.forEach(function(id){var v=num(id);if(v>0)$(id).value=u==="metric"?Math.round(v*30.48):Math.round(v/30.48*10)/10;});
+  furnIds.forEach(function(id){var v=num(id);if(v>0)$(id).value=u==="metric"?Math.round(v*2.54):Math.round(v/2.54);});
+  ["pileThick","doorGap"].forEach(function(id){var v=parseFloat($(id).value);if(v>0)$(id).value=u==="metric"?Math.round(v*2.54*10)/10:Math.round(v/2.54*100)/100;});
+  applyUnit(u);
+  calculate();
+}
+function syncFields(){
+  var t=$("roomType").value;
+  $("livingFields").classList.toggle("hidden",t!=="living");
+  $("bedroomFields").classList.toggle("hidden",t!=="bedroom");
+  $("diningFields").classList.toggle("hidden",t!=="dining");
+  $("sectionalFields").classList.toggle("hidden",!$("sectional").checked);
+  $("existingFields").classList.toggle("hidden",!$("hasRug").checked);
+  $("existHint").classList.toggle("hidden",!$("hasRug").checked);
+  $("tableLWrap").classList.toggle("hidden",$("tableShape").value==="round");
+  $("lblTableW").textContent=($("tableShape").value==="round"?"Table diameter":"Table width")+" ("+(unit==="metric"?"cm":"in")+")";
+}
+["roomType","roomW","roomL","sofaW","layout","sectional","secLong","secShort","bedSize","tableShape","tableW","tableL","chairs","doorCheck","budget","household","floorType","pileThick","doorGap","maxBudget","hasRug","existW","existL","compareToggle"].forEach(function(id){
+  $(id).addEventListener("input",function(){syncFields();calculate();});
+  $(id).addEventListener("change",function(){syncFields();calculate();});
+});
+$("calcBtn").addEventListener("click",calculate);
+$("uImp").addEventListener("click",function(){setUnit("imperial");});
+$("uMet").addEventListener("click",function(){setUnit("metric");});
+$("view2dBtn").addEventListener("click",function(){setView("2d");});
+$("view3dBtn").addEventListener("click",function(){setView("3d");});
+$("copyBtn").addEventListener("click",function(){
+  var url=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){$("copyMsg").textContent="Share link copied — it restores these measurements.";},
+      function(){$("copyMsg").textContent="Copy this share link: "+url;});
+  }else{$("copyMsg").textContent="Copy this share link: "+url;}
+});
+$("downloadBtn").addEventListener("click",function(){
+  if(!last)return;
+  var rec=last.res.recommended;
+  var c=document.createElement("canvas");c.width=1080;c.height=1350;
+  var x=c.getContext("2d");
+  x.fillStyle="#f6efe3";x.fillRect(0,0,1080,1350);
+  x.fillStyle="#173f2c";x.fillRect(0,0,1080,190);
+  x.fillStyle="#fff";x.font="800 54px system-ui";x.fillText("RoomRewrite",60,92);
+  x.font="500 34px system-ui";x.fillStyle="#dbe7dd";x.fillText("Rug Size Calculator",60,145);
+  x.fillStyle="#16283a";var bigFont=110;x.font="900 "+bigFont+"px system-ui";
+  while(x.measureText(rec.label).width>960&&bigFont>40){bigFont-=8;x.font="900 "+bigFont+"px system-ui";}
+  x.fillText(rec.label,60,360);
+  x.font="700 44px system-ui";x.fillStyle=rec.status==="Best fit"?"#067647":rec.status==="Spacious"?"#1849a9":rec.status==="Tight but workable"?"#b54708":"#b42318";x.fillText(rec.status,60,435);
+  x.fillStyle="#16283a";x.font="400 38px system-ui";
+  var lines=["Room: "+fmtIn(last.o.roomW)+" × "+fmtIn(last.o.roomL),
+    "Bare floor: "+fmtBorder(Math.max(0,rec.borderX))+" sides, "+fmtBorder(Math.max(0,rec.borderY))+" ends",
+    last.res.alternative?("Alternative: "+last.res.alternative.label+" ("+last.res.alternative.status+")"):"",
+    rec.round?("Rug pad: round, about "+fmtIn(Math.max(12,rec.w-2))+" diameter"):("Rug pad: about "+fmtIn(Math.max(12,rec.w-2))+" × "+fmtIn(Math.max(12,rec.d-2)))];
+  lines.forEach(function(l,i){x.fillText(l,60,540+i*62);});
+  // mini diagram
+  var scale=Math.min(900/last.o.roomW,520/last.o.roomL);
+  var rw=last.o.roomW*scale,rh=last.o.roomL*scale,ox=(1080-rw)/2,oy=830;
+  x.strokeStyle="#16283a";x.lineWidth=5;x.strokeRect(ox,oy,rw,rh);
+  x.fillStyle="rgba(201,154,46,.6)";
+  if(rec.round){x.beginPath();x.arc(ox+rw/2,oy+rh/2,rec.w/2*scale,0,Math.PI*2);x.fill();}
+  else x.fillRect(ox+(last.o.roomW-rec.w)/2*scale,oy+(last.o.roomL-rec.d)/2*scale,rec.w*scale,rec.d*scale);
+  x.fillStyle="#5b6b7a";x.font="400 30px system-ui";
+  x.fillText("roomrewrite.com · Measure twice, buy once",60,1300);
+  var a=document.createElement("a");a.download="roomrewrite-rug-size.png";a.href=c.toDataURL("image/png");a.click();
+});
+window.addEventListener("resize",function(){if(view==="3d")render3D();});
+// restore from share link
+try{
+  var q=new URLSearchParams(location.search);
+  function pick(id,param,allowed){var v=q.get(param);if(v&&allowed.indexOf(v)>=0)$(id).value=v;}
+  function put(id,param){var v=q.get(param);if(v!==null&&v!=="")$(id).value=v;}
+  pick("roomType","type",["living","bedroom","dining"]);
+  pick("layout","layout",["front","all","floating"]);
+  pick("bedSize","bed",["twin","full","queen","king","calking"]);
+  pick("tableShape","tshape",["rect","round"]);
+  pick("budget","budget",["low","mid","premium"]);
+  pick("household","hh",["none","pets","kids","both"]);
+  pick("floorType","floor",["hardwood","tile","carpet"]);
+  put("pileThick","pile");put("doorGap","gap");put("maxBudget","maxb");
+  put("roomW","rw");put("roomL","rl");put("sofaW","sofa");
+  put("secLong","secl");put("secShort","secs");
+  put("tableW","tw");put("tableL","tl");put("chairs","chairs");
+  put("existW","ew");put("existL","el");
+  if(q.get("sec")!==null)$("sectional").checked=q.get("sec")==="1";
+  if(q.get("door")!==null)$("doorCheck").checked=q.get("door")==="1";
+  if(q.get("hasrug")!==null)$("hasRug").checked=q.get("hasrug")==="1";
+  if(q.get("cmp")!==null)$("compareToggle").checked=q.get("cmp")==="1";
+  if(q.get("unit")==="metric"){
+    // Values in the link are already in cm: switch labels only, never re-convert.
+    // (A bare ?unit=metric link has imperial defaults on screen, so convert those.)
+    if(q.get("rw")||q.get("rl")||q.get("sofa"))applyUnit("metric");else setUnit("metric");
+  }
+}catch(e){}
+syncFields();calculate();
+})();
+</script>
+</body>
+</html>
