@@ -76,6 +76,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;b
 .howto .steps b{display:block;color:var(--green);margin-bottom:3px}
 details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:750;cursor:pointer;min-height:44px}
 footer{color:var(--muted);font-size:13px;padding:28px 16px 40px;text-align:center}
+.leadform{background:linear-gradient(145deg,#fffaf0,#f7e8d2);border:2px solid var(--terra);border-radius:18px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+.leadform h3{margin-top:0;font-family:Georgia,serif;font-size:22px;color:var(--green)}
+.leadform p{margin:0 0 6px;color:var(--muted)}
+.leadform .leadrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.leadform .leadrow{grid-template-columns:1fr}}
+.leadform .privacy{font-size:13px;margin-top:10px}
+.leadmsg{margin-top:12px;padding:12px 14px;border-radius:14px;line-height:1.5}
+.leadmsg.ok{background:#ecfdf3;border:1px solid #a6f4c5;color:#14532d}
+.leadmsg.err{background:#fef3f2;border:1px solid #fecdca;color:#8c1d18}
+.leadmsg button{min-height:48px;border-radius:11px;border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:800;padding:10px 16px;cursor:pointer;margin-top:10px;font-size:15px}
 .hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -193,6 +203,18 @@ footer{color:var(--muted);font-size:13px;padding:28px 16px 40px;text-align:cente
 <h3>Shopping list for this size</h3>
 <p class="muted" style="font-size:13px">As an Amazon Associate, RoomRewrite earns from qualifying purchases. Prices change — check Amazon for the current price. Budget ranges below are planning guides, not live prices.</p>
 <div class="shop" id="shopCards"></div>
+
+<form class="leadform" id="leadForm" novalidate>
+<h3>Email my plan</h3>
+<p>Save your rug size, pad size and budget plan in your inbox, so you can check them while you shop.</p>
+<div class="leadrow">
+<div><label for="leadName">Your name (optional)</label><input id="leadName" type="text" autocomplete="name" placeholder="Your name"></div>
+<div><label for="leadEmail">Email address</label><input id="leadEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
+</div>
+<button class="cta" id="leadSubmit" type="submit">Save my plan</button>
+<p class="privacy">We will email your plan. No spam.</p>
+<div id="leadMsg" role="status" aria-live="polite"></div>
+</form>
 
 <div class="actions">
 <button type="button" id="downloadBtn">Download result image</button>
@@ -683,6 +705,57 @@ $("uImp").addEventListener("click",function(){setUnit("imperial");});
 $("uMet").addEventListener("click",function(){setUnit("metric");});
 $("view2dBtn").addEventListener("click",function(){setView("2d");});
 $("view3dBtn").addEventListener("click",function(){setView("3d");});
+/* Email lead capture (summary me affiliate link nahi jata) */
+function planSummaryText(){
+  if(!last)return "";
+  var o=last.o,rec=last.res.recommended,alt=last.res.alternative;
+  var lines=["RoomRewrite Rug Size Calculator plan",
+    "Room: "+fmtIn(o.roomW)+" x "+fmtIn(o.roomL)+" ("+o.roomType+")",
+    "Recommended rug: "+rec.label+" — "+rec.status,
+    "Bare floor: "+fmtBorder(Math.max(0,rec.borderX))+" sides, "+fmtBorder(Math.max(0,rec.borderY))+" ends"];
+  if(alt)lines.push("Alternative: "+alt.label+" ("+alt.status+")");
+  lines.push(rec.round?("Rug pad: round, about "+fmtIn(Math.max(12,rec.w-2))+" diameter")
+    :("Rug pad: about "+fmtIn(Math.max(12,rec.w-2))+" x "+fmtIn(Math.max(12,rec.d-2))));
+  lines.push("Planning budget guide: "+budgetRange(rec,$("budget").value)+" for the rug (not a live price).");
+  lines.push("Check the seller's actual measurements and door clearance before ordering.");
+  return lines.join("\n");
+}
+$("leadForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var name=$("leadName").value.trim(),email=$("leadEmail").value.trim();
+  var msg=$("leadMsg"),btn=$("leadSubmit");
+  var valid=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  $("leadEmail").setAttribute("aria-invalid",valid?"false":"true");
+  if(!valid){msg.className="leadmsg err";msg.textContent="Please enter a valid email address, for example you@example.com.";$("leadEmail").focus();return;}
+  if(!last){msg.className="leadmsg err";msg.textContent="Please fix your measurements first, then save your plan.";return;}
+  btn.disabled=true;btn.textContent="Saving...";msg.className="";msg.textContent="";
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
+  fetch("https://n8n.umirai.ai/webhook/roomrewrite-tool-lead",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({name:name,email:email,tool:"rug-calculator",summary:planSummaryText(),
+      source:document.referrer||(location.origin+location.pathname)})
+  }).then(function(res){
+    if(timer)clearTimeout(timer);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    msg.className="leadmsg ok";
+    msg.textContent="Thank you"+(name?", "+name:"")+"! Your plan is on its way to "+email+". Please check your inbox (and spam folder, just in case).";
+    btn.textContent="Plan saved \u2713";
+  }).catch(function(err){
+    if(timer)clearTimeout(timer);
+    btn.disabled=false;btn.textContent="Save my plan";
+    msg.className="leadmsg err";
+    msg.innerHTML="Sorry, we could not save your plan just now. Please check your connection and try again, or copy your plan instead.<br><button type=\"button\" id=\"leadCopyFallback\">Copy my plan</button>";
+    $("leadCopyFallback").addEventListener("click",function(){
+      var text=planSummaryText();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){msg.className="leadmsg ok";msg.textContent="Plan copied — paste it anywhere to keep it.";},
+          function(){msg.textContent="Copy this plan: "+text;});
+      }else msg.textContent="Copy this plan: "+text;
+    });
+  });
+});
 $("copyBtn").addEventListener("click",function(){
   var url=location.href;
   if(navigator.clipboard&&navigator.clipboard.writeText){
