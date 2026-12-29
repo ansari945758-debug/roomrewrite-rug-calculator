@@ -34,3 +34,12 @@ Upload `index.html` to any static host (GitHub Pages works). Canonical URL in th
 - Competitor-gap features added ("Your smart buying plan"): exact rug-pad size + pad type by floor, numeric door clearance (rug thickness + pad vs door gap), pet/kids material guidance (general, no fake claims), budget planner (rug + pad planning total vs optional max budget; planning ranges, not live prices), personalised tape-test measure guide, common-mistake checks (floating/too-small/wall-to-wall/chair/nominal-size variance), cleaning & care by rug size/household, and layering suggestion. New inputs (household, floor, thickness, door gap, max budget) are saved in the share link.
 - Functionality unchanged: 2D/3D toggle, compare overlay, walkway/door warnings, existing-rug fit score, share-link restore, download image, affiliate disclosure.
 - Tests re-run 2026-12-27: A 12×15/84in = 8×10 Best fit; B 10×12 = 8×10 Tight; C bedroom queen 12×12 = 8×10 Tight; D metric 4×5m/220cm = 300×400cm Best fit; JS syntax OK; DOM smoke (default, metric share restore, bedroom share) OK; placeholder/fake-review grep clean. Not deployed live.
+
+## More from RoomRewrite
+- Ballwool: https://ballwool.com/shops/ROOMREWRITE
+- Gumroad: https://ansariverse6.gumroad.com
+
+Support: roomrewrite@gmail.com
+
+
+
