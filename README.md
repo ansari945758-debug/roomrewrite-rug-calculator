@@ -47,9 +47,9 @@ Support: roomrewrite@gmail.com
 
 ## How to Use
 
-**Free demo / live tool:** https://www.roomrewrite.com/rug-size-calculator.html
+**Free demo:** open `index.html` from this repository in your browser (single file, no signup, no install).
 
-1. Open the free live tool above — no signup, no install.
+1. Open `index.html` from this repository in your browser — no signup, no install.
 2. Pick your room type (living room, bedroom or dining room) and enter your room and furniture measurements.
 3. Choose a layout (front legs on, all legs on, or floating) and compare the recommended rug size in the 2D diagram and 3D preview.
 4. Check the walkway, door-clearance and rug-pad notes, then download the result image or copy the share link.
